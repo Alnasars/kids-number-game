@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version: Final update 16.11.2026 -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -182,7 +183,222 @@
         @keyframes hashoBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
         .hasho-pop.show-anim { animation: hashoIn 0.6s ease-out, hashoBob 1.2s ease-in-out 0.6s infinite; }
         @media (prefers-reduced-motion: reduce) { .hasho-pop.show-anim { animation: none; } }
+
+        /* ===== VIBRANT THEME (look only: game logic is unchanged) ===== */
+        @keyframes bgShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 6px 0 #c2410c, 0 0 0 0 rgba(250,204,21,0.6); } 50% { box-shadow: 0 6px 0 #c2410c, 0 0 0 10px rgba(250,204,21,0); } }
+        @keyframes okPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+        @keyframes rainbowBorder { 0% { border-color: #f472b6; } 33% { border-color: #facc15; } 66% { border-color: #38bdf8; } 100% { border-color: #f472b6; } }
+
+        body {
+            font-family: 'Fredoka', 'Segoe UI', sans-serif;
+            background: linear-gradient(-45deg, #6366f1, #ec4899, #f59e0b, #10b981, #3b82f6);
+            background-size: 400% 400%;
+            animation: bgShift 16s ease infinite;
+        }
+        .portal {
+            background: linear-gradient(160deg, #4c1d95 0%, #be185d 55%, #c2410c 100%) !important;
+        }
+        .portal h1 {
+            font-family: 'Baloo 2', sans-serif; font-weight: 800; color: #fff;
+            text-shadow: 0 5px 0 rgba(0,0,0,0.25), 0 0 24px rgba(250,204,21,0.5);
+            animation: floaty 3s ease-in-out infinite;
+        }
+        .portal-emoji { animation: floaty 2.4s ease-in-out infinite; display: inline-block; }
+        .portal-hint { color: #fde68a !important; font-weight: 600; }
+        .play-btn {
+            background: linear-gradient(90deg, #facc15, #fb923c) !important; color: #7c2d12 !important;
+            font-family: 'Baloo 2', sans-serif; font-weight: 800; letter-spacing: 0.5px;
+            animation: pulseGlow 2s ease-in-out infinite; box-shadow: 0 6px 0 #c2410c;
+        }
+        .toddler-btn {
+            background: linear-gradient(90deg, #22d3ee, #3b82f6) !important; color: #fff !important;
+            font-family: 'Baloo 2', sans-serif; font-weight: 800; box-shadow: 0 6px 0 #1e40af !important;
+        }
+        .play-btn:hover, .toddler-btn:hover { transform: translateY(-2px) scale(1.02); }
+        .play-btn:active, .toddler-btn:active { transform: translateY(3px); }
+        .install-btn, .privacy-link { color: #fde68a !important; border-color: #fde68a !important; }
+        .welcome-back { color: #fde047 !important; font-family: 'Baloo 2', sans-serif; font-size: 16px !important; }
+
+        .game-card {
+            background: linear-gradient(180deg, #ffffff 0%, #fdf4ff 100%) !important;
+            border-radius: 30px !important;
+            box-shadow: 0 0 0 6px #facc15, 0 0 0 10px #f472b6, 0 24px 60px rgba(0,0,0,0.45) !important;
+        }
+        .close-trigger { background: linear-gradient(135deg, #f43f5e, #e11d48) !important; box-shadow: 0 3px 0 #9f1239; }
+
+        .tab-btn { font-family: 'Baloo 2', sans-serif; font-size: 11px !important; font-weight: 800 !important; border-radius: 12px !important; transition: transform 0.15s; }
+        .tab-btn:hover { transform: translateY(-1px); }
+        .tab-active { background: linear-gradient(90deg, #8b5cf6, #ec4899) !important; color: #fff !important; box-shadow: 0 3px 0 #6d28d9; }
+        .tab-inactive { background: #f3e8ff !important; color: #7e22ce !important; }
+
+        .mode-btn { font-family: 'Baloo 2', sans-serif; font-size: 10px !important; font-weight: 800 !important; border-radius: 12px !important; transition: transform 0.15s; }
+        .mode-btn:hover { transform: translateY(-1px); }
+        .m-active { background: linear-gradient(90deg, #f97316, #ef4444) !important; color: #fff !important; box-shadow: 0 3px 0 #b91c1c; }
+        .m-inactive { background: #fef3c7 !important; color: #92400e !important; }
+
+        .util-btn { border-radius: 14px !important; border: 2px solid #fbcfe8 !important; background: linear-gradient(180deg, #fff, #fce7f3) !important; transition: transform 0.15s; }
+        .util-btn:hover { transform: scale(1.06) rotate(-3deg); }
+        .util-btn-wa { background: linear-gradient(90deg, #22c55e, #10b981) !important; color: #fff !important; border: none !important; }
+        .score-box { background: linear-gradient(90deg, #fde047, #fbbf24) !important; color: #78350f !important; font-family: 'Baloo 2', sans-serif; font-size: 11px !important; box-shadow: 0 2px 0 #b45309; }
+
+        .screen {
+            background: linear-gradient(135deg, #fef9c3 0%, #ffe4e6 50%, #e0f2fe 100%) !important;
+            border: 3px dashed #f472b6 !important; border-radius: 24px !important;
+            animation: rainbowBorder 6s linear infinite;
+        }
+        .input-display { font-family: 'Baloo 2', sans-serif; color: #db2777 !important; text-shadow: 0 3px 0 #fbcfe8; }
+        .toddler-instruction { font-family: 'Fredoka', sans-serif; font-size: 14px !important; color: #7c3aed !important; font-style: normal !important; font-weight: 600; }
+        #screen [style*="monospace"] { font-family: 'Baloo 2', sans-serif !important; text-shadow: 0 4px 0 rgba(0,0,0,0.12); }
+        #toddlerScreen div { font-family: 'Baloo 2', sans-serif; text-shadow: 0 6px 0 rgba(0,0,0,0.1); }
+        .table-line { font-family: 'Baloo 2', sans-serif !important; font-weight: 800 !important; color: #6d28d9 !important; border-bottom: 2px dotted #f0abfc !important; }
+        .table-prompt { font-family: 'Baloo 2', sans-serif; color: #7e22ce !important; }
+
+        .numpad button {
+            font-family: 'Baloo 2', sans-serif !important; font-weight: 800 !important; color: #fff !important;
+            text-shadow: 0 2px 0 rgba(0,0,0,0.25); border: none !important; border-radius: 16px !important;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.2) !important; transition: transform 0.12s;
+        }
+        .numpad button:hover { transform: scale(1.05); }
+        .numpad button:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,0.2) !important; }
+        .numpad button:nth-child(1) { background: linear-gradient(135deg, #f87171, #dc2626); }
+        .numpad button:nth-child(2) { background: linear-gradient(135deg, #fb923c, #ea580c); }
+        .numpad button:nth-child(3) { background: linear-gradient(135deg, #facc15, #ca8a04); }
+        .numpad button:nth-child(4) { background: linear-gradient(135deg, #4ade80, #16a34a); }
+        .numpad button:nth-child(5) { background: linear-gradient(135deg, #34d399, #0d9488); }
+        .numpad button:nth-child(6) { background: linear-gradient(135deg, #22d3ee, #0891b2); }
+        .numpad button:nth-child(7) { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+        .numpad button:nth-child(8) { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+        .numpad button:nth-child(9) { background: linear-gradient(135deg, #f472b6, #db2777); }
+        .numpad button:nth-child(10) { background: linear-gradient(135deg, #818cf8, #4f46e5); }
+        .numpad button:nth-child(11) { background: linear-gradient(135deg, #94a3b8, #475569); }
+        .numpad button:nth-child(12) { background: linear-gradient(135deg, #38bdf8, #0284c7); }
+        .ok-btn {
+            background: linear-gradient(90deg, #22c55e, #14b8a6) !important; color: #fff !important;
+            font-size: 1.2rem !important; box-shadow: 0 5px 0 #047857 !important;
+            animation: okPulse 1.6s ease-in-out infinite;
+        }
+
+        .trail { background: linear-gradient(90deg, #fef08a, #fbcfe8, #bae6fd) !important; border: 2px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.12); }
+        .trail .cell.now { display: inline-block; animation: floaty 1.2s ease-in-out infinite; }
+        .trail .stop { color: #db2777 !important; }
+        .hasho-pop { border: 3px solid #facc15; background: linear-gradient(180deg, #fff, #fef9c3) !important; }
+        .hasho-pop span { font-family: 'Baloo 2', sans-serif; color: #be185d !important; font-size: 14px !important; }
+
+        .big-btn { font-family: 'Baloo 2', sans-serif !important; font-size: 15px !important; }
+
+        @media (prefers-reduced-motion: reduce) {
+            body, .portal h1, .portal-emoji, .play-btn, .screen, .ok-btn, .trail .cell.now { animation: none !important; }
+        }
+
+        /* ===== BUBBLY NUMBER BUTTONS (look only) ===== */
+        @keyframes bubbleFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(-1deg); } }
+        @keyframes bubblePop { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+        .numpad { gap: 8px !important; padding: 0 !important; }
+        .screen { min-height: 200px !important; flex: 1 1 auto; }
+        .score-box { display: none !important; }
+        .game-card { height: 94vh !important; max-height: 780px !important; }
+        .numpad button {
+            position: relative; overflow: hidden;
+            border-radius: 32px !important;
+            height: 46px !important;
+            font-size: 1.5rem !important;
+            border: 3px solid rgba(255,255,255,0.7) !important;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.18), inset 0 -4px 0 rgba(0,0,0,0.12), 0 0 14px rgba(255,255,255,0.35) !important;
+            animation: bubbleFloat 3.2s ease-in-out infinite;
+            transition: transform 0.15s cubic-bezier(.3,1.6,.6,1), box-shadow 0.15s;
+        }
+        .numpad button:nth-child(2n) { animation-delay: 0.4s; }
+        .numpad button:nth-child(3n) { animation-delay: 0.8s; }
+        .numpad button:nth-child(4n) { animation-delay: 1.2s; }
+        .numpad button::before {
+            content: ''; position: absolute; top: 6px; left: 14%; width: 40%; height: 35%;
+            border-radius: 50%; background: rgba(255,255,255,0.55); filter: blur(0.5px);
+            pointer-events: none;
+        }
+        .numpad button:hover { transform: scale(1.12) rotate(-2deg) !important; }
+        .numpad button:active { transform: scale(0.88) !important; box-shadow: 0 2px 0 rgba(0,0,0,0.18), inset 0 -2px 0 rgba(0,0,0,0.12) !important; animation: bubblePop 0.3s ease-out !important; }
+        .ok-btn { border-radius: 40px !important; font-size: 1.3rem !important; letter-spacing: 1px; }
+        @media (prefers-reduced-motion: reduce) {
+            .numpad button { animation: none !important; }
+        }
+
+        /* ===== GREEN THEME + FULL-SCREEN FIT ON PHONES (look only) ===== */
+        body {
+            background: linear-gradient(-45deg, #064e3b, #047857, #10b981, #84cc16, #14b8a6) !important;
+            background-size: 400% 400% !important;
+            min-height: 100dvh; height: 100dvh; overflow: hidden;
+        }
+        .portal { background: linear-gradient(160deg, #064e3b 0%, #047857 55%, #65a30d 100%) !important; }
+        .portal h1 { text-shadow: 0 5px 0 rgba(0,0,0,0.25), 0 0 24px rgba(190,242,100,0.6) !important; }
+        .play-btn { background: linear-gradient(90deg, #bef264, #22c55e) !important; color: #14532d !important; box-shadow: 0 6px 0 #15803d !important; }
+        .toddler-btn { background: linear-gradient(90deg, #2dd4bf, #059669) !important; box-shadow: 0 6px 0 #047857 !important; }
+        .game-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%) !important;
+            box-shadow: 0 0 0 6px #bef264, 0 0 0 10px #34d399, 0 24px 60px rgba(0,0,0,0.45) !important;
+        }
+        .screen {
+            background: linear-gradient(135deg, #ecfccb 0%, #d1fae5 50%, #ccfbf1 100%) !important;
+            border-color: #34d399 !important;
+        }
+        .trail { background: linear-gradient(90deg, #d9f99d, #a7f3d0, #99f6e4) !important; }
+        .tab-active { background: linear-gradient(90deg, #16a34a, #059669) !important; box-shadow: 0 3px 0 #047857 !important; }
+        .tab-inactive { background: #dcfce7 !important; color: #166534 !important; }
+        .m-active { background: linear-gradient(90deg, #22c55e, #15803d) !important; box-shadow: 0 3px 0 #166534 !important; }
+        .m-inactive { background: #ecfccb !important; color: #365314 !important; }
+        .util-btn { border: 2px solid #a7f3d0 !important; background: linear-gradient(180deg, #fff, #ecfdf5) !important; }
+        .util-btn-wa { background: linear-gradient(90deg, #22c55e, #059669) !important; }
+        .input-display { color: #15803d !important; text-shadow: 0 3px 0 #bbf7d0 !important; }
+        .toddler-instruction { color: #166534 !important; }
+        .table-line { color: #14532d !important; border-bottom-color: #86efac !important; }
+        .close-trigger { background: linear-gradient(135deg, #f97316, #ea580c) !important; box-shadow: 0 3px 0 #9a3412 !important; }
+
+        /* Fit the whole game on the visible phone screen (no cut-off bottom row) */
+        .game-card { width: 380px !important; height: 680px !important; max-width: none !important; max-height: none !important; }
+        @media (max-width: 500px) {
+            .game-card { height: calc(100dvh - 12px) !important; width: 96vw !important; max-width: none !important; padding: 10px !important; border-radius: 22px !important; }
+            .numpad { gap: 6px !important; }
+            .numpad button { height: 40px !important; font-size: 1.3rem !important; border-radius: 22px !important; }
+            .ok-btn { height: 40px !important; }
+            .trail { margin-bottom: 4px !important; }
+            .util-row { margin-bottom: 4px !important; }
+            .mode-row { margin-bottom: 4px !important; }
+            .screen { min-height: 130px !important; }
+        }
+
+        /* ===== BIGGER ANSWER AREA (look only) ===== */
+        .input-display {
+            font-size: 2.6rem !important; font-weight: 800 !important;
+            min-height: 64px !important; height: auto !important;
+            display: flex; align-items: center; justify-content: center;
+            margin: 6px 0 8px !important; letter-spacing: 6px;
+            background: #ffffff; border: 3px solid #86efac; border-radius: 18px;
+            box-shadow: inset 0 3px 8px rgba(21,128,61,0.12);
+        }
+        .input-display.hidden { display: none !important; }
+        @media (max-width: 500px) {
+            .input-display { font-size: 2.2rem !important; min-height: 56px !important; }
+            .numpad button { height: 38px !important; }
+            .screen { min-height: 200px !important; }
+        }
+
+        /* ===== FINAL: lighter buttons, bigger numbers (look only) ===== */
+        .numpad button {
+            filter: brightness(1.14) saturate(0.95);
+            font-size: 2rem !important; font-weight: 900 !important;
+            color: #ffffff !important;
+            text-shadow: 0 3px 0 rgba(0,0,0,0.35), 0 0 8px rgba(0,0,0,0.25) !important;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.10), inset 0 -3px 0 rgba(0,0,0,0.06), 0 0 14px rgba(255,255,255,0.45) !important;
+        }
+        @media (max-width: 500px) {
+            .numpad button { font-size: 1.7rem !important; }
+        }
     </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="robots" content="noindex, follow">
 </head>
 <body>
 
@@ -1554,6 +1770,29 @@ if ('serviceWorker' in navigator) {
             .catch(err => console.log('Service worker failed:', err));
     });
 }
+</script>
+<script>
+/* Button tap sounds (look/feel only, separate from game logic) */
+document.addEventListener('pointerdown', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('.numpad button, .util-btn, .mode-btn, .tab-btn, .play-btn, .toddler-btn, .lvl-btn, .big-btn');
+    if (!b) return;
+    try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!window._tapCtx) window._tapCtx = new AC();
+        var c = window._tapCtx;
+        if (c.state === 'suspended') c.resume();
+        var n = parseInt(b.textContent.trim(), 10);
+        var freq = isNaN(n) ? 520 : 300 + n * 35;
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(freq, c.currentTime);
+        o.frequency.exponentialRampToValueAtTime(freq * 1.5, c.currentTime + 0.08);
+        g.gain.setValueAtTime(0.18, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.14);
+        o.connect(g); g.connect(c.destination);
+        o.start(); o.stop(c.currentTime + 0.15);
+    } catch (err) {}
+}, true);
 </script>
 </body>
 </html>
