@@ -501,10 +501,11 @@
         <button onclick="openAlbum()" class="big-btn sticker-btn">⭐ My Stickers</button>
         <button id="changeNameBtn" onclick="showNameModal(false)" class="big-btn name-btn" style="display:none;">✏️ Change name</button>
     </div>
-    <div style="display:flex; gap:18px; justify-content:center;">
-        <button onclick="toggleModal('aboutModal')" class="privacy-link" style="width:auto; padding-left:6px; padding-right:6px;">About</button>
-        <button onclick="toggleModal('privacyModal')" class="privacy-link" style="width:auto; padding-left:6px; padding-right:6px;">Privacy Policy</button>
-    </div>
+   <div style="display:flex; gap:18px; justify-content:center; align-items:center;">
+    <span class="privacy-link" style="width:auto; padding-left:6px; padding-right:6px; cursor:default; text-decoration:none;">NumberFunGame</span>
+    <button onclick="toggleModal('aboutModal')" class="privacy-link" style="width:auto; padding-left:6px; padding-right:6px;">About</button>
+    <button onclick="toggleModal('privacyModal')" class="privacy-link" style="width:auto; padding-left:6px; padding-right:6px;">Privacy Policy</button>
+</div>
 </div>
 
 <div id="aboutModal" class="global-modal hidden">
