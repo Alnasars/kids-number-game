@@ -1,4 +1,4 @@
-const cacheName = 'math-v21';
+const cacheName = 'math-v21.0';
 const assets = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
