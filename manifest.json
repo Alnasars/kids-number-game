@@ -1,12 +1,12 @@
 {
   "id": "/",
-  "name": "123 Number Game - Number Fun Kids Math",
+  "name": "123 Number Fun Game",
   "short_name": "NumberFun",
-  "start_url": "/index.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0ea5e9",
+  "background_color": "#14532d",
+  "theme_color": "#15803d",
   "orientation": "portrait",
   "icons": [
     {
